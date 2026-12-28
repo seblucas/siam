@@ -18,6 +18,10 @@ npm test
 npm run build
 ```
 
+## Compatibilité TypeScript et Vue
+
+Avec `vue-tsc` 3.x, conservez TypeScript 6.x : le contrôle de types échoue avec TypeScript 7.1.2 et `vue-tsc` 3.4.5 (`ERR_PACKAGE_PATH_NOT_EXPORTED`). Le rapport upstream [vuejs/language-tools#6124](https://github.com/vuejs/language-tools/issues/6124) a été fermé comme doublon avec renvoi vers [vuejs/language-tools#5381](https://github.com/vuejs/language-tools/issues/5381). La piste actuelle pour TypeScript 7 est Vue Language Tools v4 avec `@vue/content-mapper`, suivie dans la [PR vuejs/language-tools#6170](https://github.com/vuejs/language-tools/pull/6170) ; cette version est encore en alpha et implique une migration, ce n’est pas une mise à jour directe de `vue-tsc`.
+
 ## CI et releases GitHub
 
 GitHub Actions exécute les tests et le build (qui inclut la vérification TypeScript) à chaque push et pull request. Pour publier une release, poussez un tag Git ; après réussite des vérifications, le workflow crée une GitHub Release avec `siam-build.zip`, qui contient le contenu du dossier `dist` et un `version.txt` avec le nom du tag. L’application affiche cette version près du titre ; sans fichier de version, elle affiche `dev`.
